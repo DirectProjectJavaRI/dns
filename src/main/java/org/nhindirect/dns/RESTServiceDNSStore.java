@@ -197,6 +197,17 @@ public class RESTServiceDNSStore extends AbstractDNSStore
 		return retVal;
 	}	
 	
+	/*
+	 * True if the certificate has a key usage extension with the key encipherment bit set.  This is the bit used
+	 * by RSA, ML-KEM and composite ML-KEM encryption certificates.
+	 */
+	private static boolean assertsKeyEncipherment(X509Certificate cert)
+	{
+		final boolean[] keyUsage = cert.getKeyUsage();
+
+		return keyUsage != null && keyUsage.length > 2 && keyUsage[2];
+	}
+	
 	/**
 	 * {@inheritDoc}
 	 */
@@ -272,6 +283,12 @@ public class RESTServiceDNSStore extends AbstractDNSStore
 					// a certificate with wrapped private key data
 					final CertUtils.CertContainer cont =  CertUtils.toCertContainer(cert.getData(), false);
 					xCert = cont.getCert();
+					// only certificates that can be used for encryption are published, whether or not a policy is configured
+					if (!assertsKeyEncipherment(xCert))
+					{
+						log.debug("Certificate for {} does not assert the key encipherment key usage.  Not publishing.", name);
+						continue;
+					}
 					// check if this is a compliant certificate with the configured policy... if not, move on
 					if (!isCertCompliantWithPolicy(xCert))
 						continue;
