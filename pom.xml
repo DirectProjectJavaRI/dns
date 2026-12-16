@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <artifactId>dns</artifactId>
     <name>Direct Project DNS services</name>
-    <version>9.1.0-SNAPSHOT</version>
+    <version>9.0.2-SNAPSHOT</version>
     <description>Direct Project DNS services</description>
     <inceptionYear>2010</inceptionYear>
     <url>https://github.com/DirectProjectJavaRI/dns</url> 
@@ -45,7 +45,15 @@
       </license>
     </licenses>   
 	<dependencyManagement>
-		<dependencies>												
+		<dependencies>
+			<!-- Pin all BouncyCastle artifacts to 1.87.  Must stay first: it overrides the 1.85.x BOM imported by spring-cloud-commons-dependencies. -->
+			<dependency>
+				<groupId>org.bouncycastle</groupId>
+				<artifactId>bc-jdk18on-bom</artifactId>
+				<version>1.87</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>												
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>
@@ -67,27 +75,27 @@
 		<dependency>
 		    <groupId>org.nhind</groupId>
 		    <artifactId>config-service-client</artifactId>
-		    <version>9.1.0-SNAPSHOT</version>
+		    <version>9.0.2-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 		    <groupId>org.nhind</groupId>
 		    <artifactId>config-model</artifactId>
-		    <version>9.1.0-SNAPSHOT</version>
+		    <version>9.0.2-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 		    <groupId>org.nhind</groupId>
 		    <artifactId>direct-policy</artifactId>
-		    <version>9.1.0-SNAPSHOT</version>
+		    <version>9.0.2-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 		    <groupId>org.nhind</groupId>
 		    <artifactId>direct-common</artifactId>
-		    <version>9.1.0-SNAPSHOT</version>
+		    <version>9.0.2-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 		    <groupId>org.nhind</groupId>
 		    <artifactId>config-service-jar</artifactId>
-		    <version>9.1.0-SNAPSHOT</version>
+		    <version>9.0.2-SNAPSHOT</version>
 			<scope>test</scope>
 		</dependency>		
 		<dependency>
