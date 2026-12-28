@@ -223,7 +223,7 @@ public class RESTServiceDNSStore extends AbstractDNSStore
 		// use the certificate configuration service
 		try
 		{
-			certs = certService.getCertificatesByOwner(name);
+			certs = certService.getCertificatesByOwner(name, true);
 		}
 		catch (Exception e)
 		{
@@ -246,7 +246,7 @@ public class RESTServiceDNSStore extends AbstractDNSStore
 				chars[replaceIndex] = '@';
 				try
 				{
-					certs = certService.getCertificatesByOwner(String.copyValueOf(chars));
+					certs = certService.getCertificatesByOwner(String.copyValueOf(chars), true);
 				}
 				catch (Exception e)
 				{
