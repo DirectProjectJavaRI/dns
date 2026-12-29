@@ -21,6 +21,7 @@ import org.nhindirect.config.repository.SettingRepository;
 import org.nhindirect.config.repository.TrustBundleDomainReltnRepository;
 import org.nhindirect.config.repository.TrustBundleRepository;
 import org.nhindirect.dns.service.DNSServerService;
+import org.springframework.cache.CacheManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -85,6 +86,9 @@ public abstract class SpringBaseTest
 	@Autowired
 	protected DNSServerSettings settings;
 	
+	@Autowired
+	protected CacheManager cacheManager;
+	
 	@BeforeEach
 	public void setUp()
 	{
@@ -125,7 +129,10 @@ public abstract class SpringBaseTest
 	}
 	
 	protected void cleanDataStore() throws Exception
-	{		
+	{
+		// records are removed directly from the data store, which does not evict cached certificates
+		cacheManager.getCacheNames().forEach(name -> cacheManager.getCache(name).clear());
+				
 		anchorRepo.deleteAll().block();
 		
 		groupReltnRepo.deleteAll().block();

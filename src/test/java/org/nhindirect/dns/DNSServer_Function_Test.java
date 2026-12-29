@@ -463,11 +463,11 @@ public class DNSServer_Function_Test extends SpringBaseTest
 				Certificate addCert = xCertToCert(cert);
 				recs.add(addCert);
 
-				cert = DNSRecordUtil.loadCertificate("gm2552.der");
+				cert = PqcTestCerts.rsaEncryptionCert("gm2552@securehealthemail.com");
 				addCert = xCertToCert(cert);
 				recs.add(addCert);
 
-				cert = DNSRecordUtil.loadCertificate("ryan.der");
+				cert = PqcTestCerts.rsaEncryptionCert("ryan@securehealthemail.com");
 				addCert = xCertToCert(cert);
 				recs.add(addCert);
 
